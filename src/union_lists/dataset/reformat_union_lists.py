@@ -326,7 +326,7 @@ def process_6col_row(row: pd.Series, source: str, scale: str, metadata: dict[str
     entry_template: dict[str, None|str] = {
         "Source File": source,
         "Series Title": f"Survey of India India and Adjacent Countries {scale} Series",
-        "Scale": {"Quarter Inch": "1:253,440", "Half Inch": "1:126,720", "One Inch": "63,360"}[scale],
+        "Scale": {"Quarter Inch": "1:253,440", "Half Inch": "1:126,720", "One Inch": "1:63,360"}[scale],
         "Published": None,
         "Location Room": "UGF",
         "Location Section": None,  # dict lookup with external resource, out of scope currently, see Issue #2
@@ -823,7 +823,7 @@ def validate_output(df_input: dict[str, pd.DataFrame], output: pd.DataFrame) -> 
         output_df (pd.DataFrame): Output dataframe to perform validation checks against
     """
     sources_by_scale = {
-        "63,360": set(
+        "1:63,360": set(
             [os.path.basename(x) for x in glob.glob("C:\\Users\\hlloyd\\projects\\union-lists\\data\\raw\\One Inch\\*.doc")] +
             [os.path.basename(x) for x in glob.glob("C:\\Users\\hlloyd\\projects\\union-lists\\data\\raw\\One Inch\\*.xlsx")]
             ),
