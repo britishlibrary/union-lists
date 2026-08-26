@@ -18,6 +18,8 @@ Work commissioned by Huw Rowlands (HR) 01/2026. Harry Lloyd (HL) worked on 02/20
 ├── uv.lock   <- The uv lock file for reproducing the analysis environment
 |
 ├── main.py   <- Run code from reformat_union_lists.py once you've run extract_from_doc.py and extract_from_xlsx.py
+|
+├── tests        <- pytest tests for the repository `uv run pytest tests/`
 │
 └── src        <- Source code for use in this project.
     └── union_lists
@@ -56,9 +58,11 @@ Run `extract_from_doc.py` and `extract_from_xlsx.py` from the root folder (I jus
 #### Convert references to new data format
 Run `main.py` across the three map scales, One Inch/Half Inch/Quarter Inch, to output to a processed folder. I haven't regularised the output name so it's likely hardcoded as `v0.1.2_One_Inch_References.xlsx`
 
-## Outputs
+### Outputs
 Outputs will go to `data/processed/<map scale>`, and consist of 3 xlsx files, one for each map scale. Consult the data model in the Sharepoint folder for more info.
 
+### Tests
+`uv run pytest tests/` will run the test suite. Coverage is reasonable, but declines for output validation, and `validate_output()` in `union_lists.dataset.reformat_union_lists` definitely needs more work.
 
 --------
 Code was developed by Harry Lloyd, Research Software Engineer, British Library. Contact harry.lloyd [at] bl.uk.
